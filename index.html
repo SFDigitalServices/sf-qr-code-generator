@@ -84,6 +84,7 @@
     body { font-family: 'Roboto Flex', sans-serif; background: #fcfcfc; color: #0b0b0b; }
     .outline-focus { outline: 3px solid #2A60AF; outline-offset: 4px; }
     input:focus { outline: 3px solid #2A60AF; outline-offset: 4px; }
+    label:has(input[type="radio"]:focus-visible) { outline: 3px solid #2A60AF; outline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -169,6 +170,8 @@
       label.addEventListener('click', () => {
         selectedSize = opt.value;
         updateSizeStyles();
+        // Re-render immediately if a code has already been generated
+        if (currentDataUrl) generateQrCode();
       });
       sizeContainer.appendChild(label);
     });
@@ -188,11 +191,11 @@
       });
     }
 
-    // URL validation
+    // URL validation — https only
     function isValidUrl(input) {
       try {
         const url = new URL(input);
-        return url.protocol === 'https:' || url.protocol === 'http:';
+        return url.protocol === 'https:';
       } catch {
         return false;
       }
@@ -214,11 +217,24 @@
       document.getElementById('qr-url').removeAttribute('aria-describedby');
     }
 
-    // Clear error on input
-    document.getElementById('qr-url').addEventListener('input', clearError);
+    // Clear error and hide preview on input change
+    document.getElementById('qr-url').addEventListener('input', () => {
+      clearError();
+      currentDataUrl = null;
+      document.getElementById('preview-section').classList.add('hidden');
+    });
+
+    // Submit on Enter if URL is valid
+    document.getElementById('qr-url').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && isValidUrl(e.target.value.trim())) {
+        generateQrCode();
+      }
+    });
 
     // Generate
-    document.getElementById('generate-btn').addEventListener('click', async () => {
+    document.getElementById('generate-btn').addEventListener('click', () => generateQrCode());
+
+    async function generateQrCode() {
       const urlInput = document.getElementById('qr-url');
       const trimmedUrl = urlInput.value.trim();
 
@@ -227,7 +243,7 @@
         return;
       }
       if (!isValidUrl(trimmedUrl)) {
-        showError('Enter a valid URL starting with https:// or http://.');
+        showError('Enter a valid URL starting with https://.');
         return;
       }
 
@@ -294,7 +310,7 @@
         btn.textContent = 'Generate QR code';
         btn.disabled = false;
       }
-    });
+    }
 
     // Download
     document.getElementById('download-btn').addEventListener('click', () => {
