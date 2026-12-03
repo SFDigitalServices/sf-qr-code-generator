@@ -33,8 +33,8 @@ describe("server", () => {
     assert.match(response.headers.get("content-security-policy"), /^default-src 'self'/);
   });
 
-  it("answers /healthz with 200 and nothing sensitive", async () => {
-    const response = await fetch(`${base}/healthz`);
+  it("answers /health-check with 200 and nothing sensitive", async () => {
+    const response = await fetch(`${base}/health-check`);
     assert.equal(response.status, 200);
     assert.equal(await response.text(), "ok");
   });

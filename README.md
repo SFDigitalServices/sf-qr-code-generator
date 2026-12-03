@@ -11,7 +11,7 @@ This is a City Prod app. See `APP-FACTSHEET.md` for the owner, data inventory, a
 - Error correction is fixed at level H so the seal never makes the code unreadable. Tests decode the downloaded PNG to confirm this.
 - The seal files in `public/assets/` are the official SVGs from the `frontend-design` skill, unchanged.
 - The only outside requests are fonts from Google Fonts, loaded by `et-theme.css`.
-- The server answers only `GET` and `HEAD`, plus `/healthz`, and sends the security headers on every response.
+- The server answers only `GET` and `HEAD`, plus `/health-check`, and sends the security headers on every response.
 
 ## Run it
 
