@@ -1,0 +1,391 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&family=Roboto+Mono:wght@400;500&family=Roboto+Slab:wght@400;500;600;700&display=swap");
+
+/*
+ * Emerging Technologies (ET) frontend theme, extending the City and County of
+ * San Francisco design foundation.
+ *
+ * Import this file before application-specific styles. Reuse its semantic
+ * variables and primitives; extend it for product-specific layout.
+ */
+
+:root {
+  color-scheme: light;
+
+  --et-color-navy-900: #000925;
+  --et-color-navy-800: #001d4e;
+  --et-color-blue-700: #043578;
+  --et-color-blue-600: #2a60af;
+  --et-color-blue-500: #386ebf;
+  --et-color-orange-600: #942a00;
+  --et-color-orange-500: #b64a00;
+
+  --et-color-white: #fcfcfc;
+  --et-color-neutral-50: #eff0f0;
+  --et-color-neutral-100: #e9eaea;
+  --et-color-neutral-200: #c9caca;
+  --et-color-neutral-300: #767878;
+  --et-color-neutral-500: #5f6161;
+  --et-color-neutral-700: #383939;
+  --et-color-neutral-900: #0b0b0b;
+
+  --et-color-text: var(--et-color-neutral-900);
+  --et-color-text-secondary: var(--et-color-neutral-700);
+  --et-color-text-muted: var(--et-color-neutral-500);
+  --et-color-surface: var(--et-color-white);
+  --et-color-surface-subtle: var(--et-color-neutral-50);
+  --et-color-border: var(--et-color-neutral-200);
+  --et-color-link: var(--et-color-blue-600);
+  --et-color-link-hover: var(--et-color-navy-800);
+  --et-color-focus: var(--et-color-blue-500);
+
+  --et-color-info-bg: #e5f1ff;
+  --et-color-info-text: #0046c2;
+  --et-color-success-bg: #e8f5e2;
+  --et-color-success-text: #026800;
+  --et-color-warning-bg: #faefe1;
+  --et-color-warning-text: #843f00;
+  --et-color-danger-bg: #ffeae5;
+  --et-color-danger-text: #ac0000;
+
+  --et-font-sans: "Roboto Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --et-font-display: "Roboto Slab", Georgia, "Times New Roman", serif;
+  --et-font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --et-space-1: 0.25rem;
+  --et-space-2: 0.5rem;
+  --et-space-3: 0.75rem;
+  --et-space-4: 1rem;
+  --et-space-5: 1.25rem;
+  --et-space-6: 1.5rem;
+  --et-space-8: 2rem;
+  --et-space-10: 2.5rem;
+  --et-space-12: 3rem;
+
+  --et-radius-sm: 0.25rem;
+  --et-radius-md: 0.5rem;
+  --et-radius-pill: 999px;
+  --et-shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+  --et-shadow-overlay: 0 12px 32px rgb(0 9 37 / 18%);
+  --et-content-wide: 80rem;
+  --et-content-readable: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--et-color-surface);
+  color: var(--et-color-text);
+  font-family: var(--et-font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  margin-block: 0;
+  color: var(--et-color-text);
+  font-family: var(--et-font-display);
+  line-height: 1.2;
+}
+
+p {
+  margin-block: 0;
+}
+
+a {
+  color: var(--et-color-link);
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: var(--et-color-link-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid var(--et-color-focus);
+  outline-offset: 2px;
+}
+
+.et-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.et-app-header {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  background: var(--et-color-navy-900);
+  color: var(--et-color-white);
+}
+
+.et-app-header__inner {
+  width: 100%;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  gap: var(--et-space-4);
+  padding-inline: var(--et-space-8);
+}
+
+/* 2rem seal in a 4rem header keeps the City's required half-seal clear space. */
+.et-app-header__mark {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+}
+
+.et-app-header__divider {
+  width: 1px;
+  height: 1.5rem;
+  background: rgb(252 252 252 / 25%);
+}
+
+.et-app-header__name {
+  color: var(--et-color-white);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.et-app-header__spacer {
+  flex: 1;
+}
+
+.et-page {
+  width: min(100%, var(--et-content-wide));
+  margin-inline: auto;
+  padding: var(--et-space-12) var(--et-space-8);
+}
+
+.et-page--readable {
+  max-width: var(--et-content-readable);
+}
+
+.et-eyebrow {
+  display: block;
+  margin-bottom: var(--et-space-2);
+  color: var(--et-color-orange-500);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.et-page-title {
+  font-size: clamp(2rem, 4vw, 2.875rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.et-page-lead {
+  max-width: 64ch;
+  margin-top: var(--et-space-3);
+  color: var(--et-color-text-secondary);
+  font-size: 1.0625rem;
+}
+
+.et-divider {
+  margin-block: var(--et-space-8);
+  border: 0;
+  border-top: 1px solid var(--et-color-border);
+}
+
+.et-field {
+  display: grid;
+  gap: var(--et-space-2);
+}
+
+.et-label {
+  color: var(--et-color-text);
+  font-weight: 700;
+}
+
+.et-hint {
+  color: var(--et-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.et-input,
+.et-select,
+.et-textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--et-color-neutral-300);
+  border-radius: var(--et-radius-sm);
+  background: var(--et-color-white);
+  color: var(--et-color-text);
+}
+
+.et-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+:is(.et-input, .et-select, .et-textarea)[aria-invalid="true"] {
+  border-color: var(--et-color-danger-text);
+  box-shadow: inset 0 0 0 1px var(--et-color-danger-text);
+}
+
+.et-error {
+  color: var(--et-color-danger-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.et-button {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--et-space-2);
+  padding: 0.625rem var(--et-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--et-radius-md);
+  background: var(--et-color-blue-600);
+  color: var(--et-color-white);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.et-button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--et-color-blue-700);
+  color: var(--et-color-white);
+}
+
+.et-button--secondary {
+  border-color: var(--et-color-neutral-300);
+  background: var(--et-color-white);
+  color: var(--et-color-navy-800);
+}
+
+.et-button--secondary:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--et-color-neutral-50);
+  color: var(--et-color-navy-800);
+}
+
+.et-button--destructive {
+  background: var(--et-color-danger-text);
+}
+
+.et-button--destructive:hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--et-color-danger-text) 80%, black);
+}
+
+.et-button:disabled,
+.et-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.et-card {
+  padding: var(--et-space-6);
+  border: 1px solid var(--et-color-border);
+  border-radius: var(--et-radius-md);
+  background: var(--et-color-surface);
+  box-shadow: var(--et-shadow-sm);
+}
+
+.et-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--et-radius-pill);
+  background: var(--et-color-neutral-100);
+  color: var(--et-color-neutral-700);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.et-badge--lifecycle {
+  border-radius: var(--et-radius-sm);
+  background: var(--et-color-orange-500);
+  color: var(--et-color-white);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.et-badge--info {
+  background: var(--et-color-info-bg);
+  color: var(--et-color-info-text);
+}
+
+.et-badge--success {
+  background: var(--et-color-success-bg);
+  color: var(--et-color-success-text);
+}
+
+.et-badge--warning {
+  background: var(--et-color-warning-bg);
+  color: var(--et-color-warning-text);
+}
+
+.et-badge--danger {
+  background: var(--et-color-danger-bg);
+  color: var(--et-color-danger-text);
+}
+
+.et-advisory {
+  padding: var(--et-space-4) var(--et-space-5);
+  border-left: 4px solid var(--et-color-orange-500);
+  background: var(--et-color-neutral-50);
+  color: var(--et-color-text-secondary);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 48rem) {
+  .et-app-header__inner {
+    padding-inline: var(--et-space-4);
+  }
+
+  .et-page {
+    padding: var(--et-space-8) var(--et-space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
