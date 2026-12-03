@@ -6,7 +6,7 @@
 - Owner (name, email): Anna Utgoff, anna.utgoff@sfgov.org
 - Backup contact (name, email): Bekah Otto, bekah.otto@sfgov.org
 - Review-by date (no more than 12 months out): 2027-11-30
-- Repository and deploy pipeline: https://github.com/SFDigitalServices/sf-qr-code-generator. Deploy pipeline: City pipeline, TBD
+- Repository and deploy pipeline: https://github.com/SFDigitalServices/sf-qr-code-generator. Deployed to Cloud Run (project digital-services-ai, region us-west1, service sf-qr-code-generator) with `gcloud run deploy --source .` on 2026-12-03. URL: https://sf-qr-code-generator-322519217734.us-west1.run.app. Service account: sf-qr-code-generator@digital-services-ai.iam.gserviceaccount.com (no roles). Max instances 10. Labels: department, owner, data_classification=public, internet_exposure=public-facing. Region, labels and City pipeline are defaults pending Digital Services confirmation [TBD]
 ## Launch checklist
 | Step | Needed? | Status / date |
 |---|---|---|
@@ -15,7 +15,7 @@
 | Fillout or Airtable account (Level 3 form) | No | n/a |
 | Deploy access requested (date; repository link sent) | Yes | Sent by owner (reported 2026-12-03) |
 | Deploy access granted | Yes | Approved by Digital Services (reported by owner 2026-12-03) |
-| `[yourapp].apps.sf.gov` address or SF.gov embed requested (after deploy) | Yes | After deploy |
+| `[yourapp].apps.sf.gov` address or SF.gov embed requested (after deploy) | Yes | Deployed 2026-12-03; request not yet sent |
 ## Data inventory
 Include any input left in the browser only (never sent, stored, or logged) — give its level and write "browser only, not transmitted" under "Where it lives." A Level 3 browser-only input still needs a consult.
 | Data | Source / owner | Declared level (public / internal / sensitive / protected / regulated) | Shown to public? | Where it lives |
