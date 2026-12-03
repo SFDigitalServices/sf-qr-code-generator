@@ -1,5 +1,5 @@
 // Serves the static QR code generator. It has no database, no cookies, and
-// accepts no input: only GET and HEAD, plus /healthz for Cloud Run.
+// accepts no input: only GET and HEAD, plus /health-check for Cloud Run.
 import { createServer } from "node:http";
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
@@ -66,7 +66,7 @@ export function createApp(routes = loadRoutes(PUBLIC_DIR)) {
     }
     // The query string is ignored on purpose and never logged.
     const path = request.url.split("?")[0];
-    if (path === "/healthz") {
+    if (path === "/health-check") {
       return send(200, "text/plain; charset=utf-8", "ok");
     }
     const file = routes.get(path);
