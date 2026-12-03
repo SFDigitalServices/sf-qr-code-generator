@@ -11,10 +11,10 @@
 | Step | Needed? | Status / date |
 |---|---|---|
 | Consult with Digital Services (usability, accessibility, product goals) | Not required: one task, one audience, no data. Builder says Digital Services has already been contacted. | Confirm whether they said to go ahead |
-| City GitHub Enterprise account and repository | Yes | Account exists. Repository: SFDigitalServices/sf-qr-code-generator (retrofit on branch city-prod-guardrails, not yet pushed) |
+| City GitHub Enterprise account and repository | Yes | Account exists. Repository: SFDigitalServices/sf-qr-code-generator (retrofit merged to main in PR #2) |
 | Fillout or Airtable account (Level 3 form) | No | n/a |
-| Deploy access requested (date; repository link sent) | Yes | Not started |
-| Deploy access granted | Yes | Not started |
+| Deploy access requested (date; repository link sent) | Yes | Sent by owner (reported 2026-12-03) |
+| Deploy access granted | Yes | Approved by Digital Services (reported by owner 2026-12-03) |
 | `[yourapp].apps.sf.gov` address or SF.gov embed requested (after deploy) | Yes | After deploy |
 ## Data inventory
 Include any input left in the browser only (never sent, stored, or logged) — give its level and write "browser only, not transmitted" under "Where it lives." A Level 3 browser-only input still needs a consult.
