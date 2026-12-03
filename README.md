@@ -1,24 +1,27 @@
 # SF QR Code Generator
 
-City staff occasionally need QR codes for printed materials, signage, and communications. Everyone rolls their own using whatever free tool they find online — the result is inconsistency in size, error correction level, and branding.
+City staff make QR codes with the City seal in the middle. They paste a web address, pick a size (256, 512, or 1024 pixels), and download a PNG image.
 
-This is a single-page tool that generates standardized QR code PNGs with the official City seal centered in the code. It lives at one URL and takes about ten seconds to use: paste a destination URL, pick a size, download a PNG.
+This is a City Prod app. See `APP-FACTSHEET.md` for the owner, data inventory, and launch steps.
 
-## Technical approach
+## How it works
 
-- **Single HTML file, no backend.** No database, no authentication, no server-side code. Static file that can be hosted anywhere.
-- **Client-side only.** QR generation happens entirely in the browser using canvas. Nothing is sent to a server.
-- **External dependencies (loaded from CDN):**
-  - [Tailwind CSS](https://tailwindcss.com) — styling via CDN with custom config for SF.gov design tokens
-  - [qrcode.js v1.5.1](https://github.com/soldair/node-qrcode) — QR code generation to canvas
-  - Google Fonts (Roboto Flex, Roboto Slab)
-- **City seal** is embedded in the file as a base64-encoded PNG (~45KB). Source: `media.api.sf.gov`. This avoids CORS issues when hosted cross-origin.
-- **Error correction** is locked to High (H). QR codes at this level remain scannable with up to ~30% of the center obscured. The seal overlay covers ~22% of the code area. This setting is not user-configurable to prevent generating unscannable codes.
-- **URL validation** requires `https://` or `http://` protocol.
-- **Output sizes:** 256px (digital), 512px (print), 1024px (signage).
+- Static page served by a small Node server (`server.js`). One container, no database, no login, no cookies.
+- The QR code is made in the browser. The web address a person types is never sent, saved, or logged. The page says so.
+- Error correction is fixed at level H so the seal never makes the code unreadable. Tests decode the downloaded PNG to confirm this.
+- The seal files in `public/assets/` are the official SVGs from the `frontend-design` skill, unchanged.
+- The only outside requests are fonts from Google Fonts, loaded by `et-theme.css`.
+- The server answers only `GET` and `HEAD`, plus `/healthz`, and sends the security headers on every response.
 
-## Deployment
+## Run it
 
-Drop `index.html` on any static host. No build step.
+```shell
+npm ci
+npm run build   # bundles src/ into public/app.js
+npm start       # http://localhost:8080 (set PORT to change)
+npm test        # builds, then runs the tests
+```
 
-First deployment target is AWS Amplify.
+## Deploy
+
+Deployment goes through Digital Services on Cloud Run. Build the `Dockerfile` and deploy only after Digital Services grants access. Max instances, service account, labels, and region are set by the City pipeline.

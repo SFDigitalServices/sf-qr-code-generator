@@ -1,8 +1,0 @@
-{
-  "title": "QR Code generator",
-  "owner": "auto-goff",
-  "status": "exploring",
-  "description": "A single-purpose utility for City staff to generate official QR code PNGs with the San Francisco City seal overlay, supporting three size presets for digital, print, and signage use.",
-  "designSystem": "sfgov",
-  "createdAt": "2026-05-26"
-}
