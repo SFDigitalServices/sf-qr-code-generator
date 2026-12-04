@@ -91,3 +91,16 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* High-contrast mode removes background colors, so mark the chosen size with a thicker border
+   and keep the header's dark background so the white seal stays visible. */
+@media (forced-colors: active) {
+  .qr-size:has(input:checked) {
+    border: 4px solid Highlight;
+    padding: calc(var(--et-space-3) - 3px) calc(var(--et-space-4) - 3px);
+  }
+
+  .et-app-header {
+    forced-color-adjust: none;
+  }
+}
