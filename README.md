@@ -19,7 +19,8 @@ This is a City Prod app. See `APP-FACTSHEET.md` for the owner, data inventory, a
 npm ci
 npm run build   # bundles src/ into public/app.js
 npm start       # http://localhost:8080 (set PORT to change)
-npm test        # builds, then runs the tests
+npm test        # builds, then runs the unit tests
+npm run test:e2e # real-browser tests; needs Google Chrome installed
 ```
 
 ## Deploy

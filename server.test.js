@@ -80,6 +80,13 @@ describe("page", () => {
     assert.doesNotMatch(html, /(?:src|href)="https?:\/\//, "external file loaded by the page");
   });
 
+  it("gives every image a src", () => {
+    const html = readFileSync("public/index.html", "utf8");
+    for (const tag of html.match(/<img\b[^>]*>/g)) {
+      assert.match(tag, /\ssrc="/, tag);
+    }
+  });
+
   it("tells people nothing they type is sent, saved, or logged", () => {
     const html = readFileSync("public/index.html", "utf8");
     assert.match(html, /Nothing you enter here is sent, saved, or logged/);

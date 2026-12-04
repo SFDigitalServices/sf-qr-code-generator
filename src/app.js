@@ -21,6 +21,9 @@ const status = document.getElementById("status");
 
 let pngDataUrl = null;
 let pngSize = 0;
+let isMaking = false;
+
+class SealLoadError extends Error {}
 
 function selectedSize() {
   return Number(document.querySelector('input[name="qr-size"]:checked').value);
@@ -44,7 +47,7 @@ function loadSeal() {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("seal failed to load"));
+    image.onerror = () => reject(new SealLoadError("seal failed to load"));
     image.src = SEAL_PATH;
   });
 }
@@ -74,6 +77,8 @@ async function makePng(text, size) {
 }
 
 async function onGenerate() {
+  // Ignore repeat clicks while working. The button stays focusable so keyboard focus isn't lost.
+  if (isMaking) return;
   const text = urlInput.value.trim();
   if (!text) {
     showError("Enter a web address.");
@@ -85,7 +90,8 @@ async function onGenerate() {
   }
   clearError();
   status.textContent = "";
-  generateButton.disabled = true;
+  isMaking = true;
+  generateButton.setAttribute("aria-disabled", "true");
   generateButton.textContent = "Making QR code…";
   const size = selectedSize();
   try {
@@ -98,10 +104,15 @@ async function onGenerate() {
     downloadLabel.textContent = `Download image (${size} × ${size} pixels)`;
     preview.hidden = false;
     status.textContent = "Your QR code is ready. Download it below.";
-  } catch {
-    showError("The QR code could not be made. The web address may be too long. Try a shorter one.");
+  } catch (error) {
+    showError(
+      error instanceof SealLoadError
+        ? "The City seal did not load. Reload the page and try again."
+        : "The QR code could not be made. The web address may be too long. Try a shorter one.",
+    );
   } finally {
-    generateButton.disabled = false;
+    isMaking = false;
+    generateButton.removeAttribute("aria-disabled");
     generateButton.textContent = "Make QR code";
   }
 }
