@@ -1,0 +1,182 @@
+[
+  {
+    "check": "fact_sheet",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Review-by date 2027-11-30 is within 12 months.",
+    "detail": "",
+    "file": "APP-FACTSHEET.md",
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/checks.md#fact-sheet-complete"
+  },
+  {
+    "check": "fact_sheet",
+    "severity": "not_verified",
+    "status": "unknown",
+    "summary": "Cannot verify the repository is on the City's GitHub Enterprise -- Digital Services has not yet published the host/org to check against ([TBD] in checks.md).",
+    "detail": "git remote -v:\norigin\thttps://github.com/SFDigitalServices/sf-qr-code-generator (fetch)\norigin\thttps://github.com/SFDigitalServices/sf-qr-code-generator (push)",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/checks.md#fact-sheet-complete"
+  },
+  {
+    "check": "fact_sheet",
+    "severity": "info",
+    "status": "pass",
+    "summary": "APP-FACTSHEET.md is present with required fields filled in.",
+    "detail": "",
+    "file": "APP-FACTSHEET.md",
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/checks.md#fact-sheet-complete"
+  },
+  {
+    "check": "no_login",
+    "severity": "info",
+    "status": "pass",
+    "summary": "No auth/session libraries or Set-Cookie usage found.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/SKILL.md#five-rules-that-never-bend"
+  },
+  {
+    "check": "browser_only_input",
+    "severity": "info",
+    "status": "pass",
+    "summary": "No server-bound routes, submitting forms, or input-adjacent network calls found. This is a heuristic scan, not proof -- it cannot see actual network traffic.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/data-rules.md#inputs-are-allowed-only-if-they-stay-in-the-browser"
+  },
+  {
+    "check": "no_storage",
+    "severity": "info",
+    "status": "pass",
+    "summary": "No database/ORM/storage client dependencies or runtime disk writes found.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/simple-architecture.md#is-a-database-ok"
+  },
+  {
+    "check": "no_generative_ai",
+    "severity": "info",
+    "status": "pass",
+    "summary": "No generative-AI dependency, hostname, model-file, or secret-name markers found.",
+    "detail": "Marker search can't catch a determined workaround (e.g. a call routed through an unlisted proxy). Treat this as a baseline check, not a guarantee.",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/no-generative-ai.md#how-this-is-checked-marker-search"
+  },
+  {
+    "check": "architecture",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Exactly one Dockerfile found.",
+    "detail": "",
+    "file": "Dockerfile",
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/simple-architecture.md#needs-a-written-exception"
+  },
+  {
+    "check": "architecture",
+    "severity": "info",
+    "status": "pass",
+    "summary": "No second-service, Terraform, or scheduler/queue/VPC/Cloud-SQL markers found.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/simple-architecture.md#needs-a-written-exception"
+  },
+  {
+    "check": "cloud_run_config",
+    "severity": "not_verified",
+    "status": "unknown",
+    "summary": "No `gcloud run deploy` command or Cloud Run service YAML found in the repository -- cannot check max instances, service account, or secrets handling.",
+    "detail": "If deployment is configured outside this repo (e.g. Digital Services' own pipeline), this check cannot see it. Confirm the deploy config meets cloud-run-baseline.md manually.",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#deploy-configuration"
+  },
+  {
+    "check": "dependencies_secrets",
+    "severity": "info",
+    "status": "pass",
+    "summary": "npm audit reports no high/critical vulnerabilities.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#dependencies-and-secrets"
+  },
+  {
+    "check": "dependencies_secrets",
+    "severity": "info",
+    "status": "pass",
+    "summary": "gitleaks found no secrets in the working tree.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#dependencies-and-secrets"
+  },
+  {
+    "check": "headers_csp",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Found a reference to the Content-Security-Policy header.",
+    "detail": "",
+    "file": "server.js",
+    "line": 19,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#code"
+  },
+  {
+    "check": "headers_csp",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Found a reference to the Strict-Transport-Security header.",
+    "detail": "",
+    "file": "server.js",
+    "line": 28,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#code"
+  },
+  {
+    "check": "headers_csp",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Found a reference to the X-Content-Type-Options header.",
+    "detail": "",
+    "file": "server.js",
+    "line": 29,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#code"
+  },
+  {
+    "check": "headers_csp",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Found a reference to the Referrer-Policy header.",
+    "detail": "",
+    "file": "server.js",
+    "line": 30,
+    "rule_ref": "city-prod-guardrails/references/cloud-run-baseline.md#code"
+  },
+  {
+    "check": "static_ui",
+    "severity": "info",
+    "status": "pass",
+    "summary": "Flesch-Kincaid grade 6.0 is at or below 8.",
+    "detail": "",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/ui-quality.md"
+  },
+  {
+    "check": "static_ui",
+    "severity": "not_verified",
+    "status": "skipped",
+    "summary": "Not run: axe-core/pa11y scan, keyboard-trap walk, viewport reflow at 320/375/768/1280px and 200% zoom, tap-target sizing (44x44px), and hover-dependence.",
+    "detail": "Needs a rendered page in a real browser; not run by this static scan. Per SKILL.md step 4, the calling agent must still run these via frontend-testing (axe-core/pa11y, keyboard-trap walk, viewport reflow at 320/375/768/1280px and 200% zoom, tap-target geometry, hover-dependence) before the evaluation is complete -- this script's own result is not the final word on them.",
+    "file": null,
+    "line": null,
+    "rule_ref": "city-prod-guardrails/references/ui-quality.md"
+  }
+]
